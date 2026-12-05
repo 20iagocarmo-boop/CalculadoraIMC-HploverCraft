@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice de Massa Cósmica — Universidade Miskatonic</title>
+    <style>
+        :root {
+            --bg-page: #f4f6f8;
+            --bg-card: #ffffff;
+            --bg-subcard: #eef1f4;
+            --navy-dark: #0c1f35;
+            --navy-hover: #163354;
+            --teal-badge: #8ee5dc;
+            --teal-text: #0b4f4a;
+            --teal-bar: #0c6e63;
+            --text-main: #0f2338;
+            --text-muted: #5a6877;
+            --border-color: #dce1e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 32px 24px 24px;
+        }
+
+        .wrapper {
+            max-width: 960px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Cabeçalho */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 48px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-box {
+            width: 44px;
+            height: 44px;
+            background-color: var(--navy-dark);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-subtitle {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #167c72;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .brand-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.95rem;
+            font-weight: 400;
+            color: var(--text-main);
+            line-height: 1.1;
+        }
+
+        .instrument-code {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 0.06em;
+        }
+
+        /* Grid Principal */
+        main {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 2px 6px rgba(15, 35, 56, 0.03);
+        }
+
+        .card-header {
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 22px;
+        }
+
+        .card-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .card-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Formulário */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .unit-toggle {
+            display: flex;
+            gap: 4px;
+        }
+
+        .unit-btn {
+            padding: 3px 9px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-subcard);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .unit-btn.active {
+            background-color: var(--teal-badge);
+            color: var(--teal-text);
+            border-color: #6fd3c8;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 11px 14px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        input:focus {
+            border-color: var(--navy-dark);
+        }
+
+        .helper-text {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            margin-top: 24px;
+            margin-bottom: 26px;
+        }
+
+        .btn-primary {
+            background-color: var(--navy-dark);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--navy-hover);
+        }
+
+        .btn-secondary {
+            background-color: #ffffff;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-subcard);
+        }
+
+        /* Presets */
+        .presets-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .presets-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .preset-chip {
+            background-color: var(--bg-subcard);
+            border: 1px solid #d5dbe1;
+            color: var(--text-main);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        .preset-chip:hover {
+            background-color: #e2e7ec;
+        }
+
+        /* Painel Direito - Diagnóstico */
+        .status-badge {
+            background-color: var(--teal-badge);
+            color: var(--teal-text);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .status-badge.alerta {
+            background-color: #fde8c8;
+            color: #7c4a03;
+        }
+
+        .status-badge.critico {
+            background-color: #f9d6d8;
+            color: #7d1d24;
+        }
+
+        .status-badge.baixo {
+            background-color: #dde8f3;
+            color: #1f456e;
+        }
+
+        .metric-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .imc-display {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .imc-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .imc-unit {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .depth-readout {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.82rem;
+            color: #147a70;
+            font-weight: 600;
+        }
+
+        .cosmic-rank {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.55rem;
+            font-weight: 400;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .cosmic-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 26px;
+        }
+
+        /* Escala de Profundidade */
+        .scale-section {
+            margin-bottom: 26px;
+        }
+
+        .scale-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.72rem;
+        }
+
+        .scale-label {
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .scale-healthy {
+            font-family: "Courier New", Courier, monospace;
+            color: var(--text-muted);
+        }
+
+        .scale-bar-wrapper {
+            position: relative;
+            height: 8px;
+            border-radius: 999px;
+            display: grid;
+            grid-template-columns: 14% 26% 20% 40%;
+            overflow: visible;
+            margin-bottom: 8px;
+        }
+
+        .seg-1 { background-color: #dce3ea; border-radius: 999px 0 0 999px; }
+        .seg-2 { background-color: var(--teal-bar); }
+        .seg-3 { background-color: #f4e2c6; }
+        .seg-4 { background-color: #f4c7ca; border-radius: 0 999px 999px 0; }
+
+        .scale-marker {
+            position: absolute;
+            top: 50%;
+            left: 30%;
+            transform: translate(-50%, -50%);
+            width: 14px;
+            height: 14px;
+            background-color: var(--navy-dark);
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+            transition: left 0.3s ease;
+        }
+
+        .scale-ticks {
+            display: flex;
+            justify-content: space-between;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Subcards Inferiores */
+        .subcards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .subcard {
+            background-color: var(--bg-subcard);
+            border: 1px solid #dfe4ea;
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+
+        .subcard-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .subcard-value {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .subcard-note {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        /* Rodapé */
+        footer {
+            max-width: 960px;
+            width: 100%;
+            margin: 48px auto 0;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-right {
+            font-family: "Courier New", Courier, monospace;
+            letter-spacing: 0.06em;
+            font-size: 0.74rem;
+        }
+
+        /* Modal de Cuidado */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(12, 31, 53, 0.55);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-overlay.ativo {
+            display: flex;
+        }
+
+        .modal-box {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 26px;
+            border-radius: 12px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(12, 31, 53, 0.25);
+        }
+
+        .modal-box h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--navy-dark);
+            margin-bottom: 10px;
+            font-size: 1.45rem;
+            font-weight: 400;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+
+        .modal-box button {
+            width: 100%;
+        }
+
+        @media (max-width: 820px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <header>
+            <div class="brand">
+                <div class="logo-box" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 10a5 5 0 0 1 10 0c0 2.2-1.2 3.8-2.5 4.5"/>
+                        <path d="M9.5 14.5C8.2 13.8 7 12.2 7 10"/>
+                        <circle cx="10" cy="10" r="0.8" fill="#ffffff"/>
+                        <circle cx="14" cy="10" r="0.8" fill="#ffffff"/>
+                        <path d="M9 14.5c-.5 2-1.5 3.5-2.5 4.5"/>
+                        <path d="M11 15c0 2-.3 3.5-.8 5"/>
+                        <path d="M13 15c0 2 .3 3.5.8 5"/>
+                        <path d="M15 14.5c.5 2 1.5 3.5 2.5 4.5"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-subtitle">UNIVERSIDADE MISKATONIC • ARQUIVO DE INNSMOUTH</div>
+                    <h1 class="brand-title">Índice de Massa Cósmica</h1>
+                </div>
+            </div>
+            <div class="instrument-code">INSTRUMENTO Nº 09-C</div>
+        </header>
+
+        <main>
+            <!-- Cartão Esquerdo: Parâmetros -->
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Parâmetros do Espécime</h2>
+                    <p class="card-desc">Informe a massa e a estatura para calibrar a leitura abissal.</p>
+                </div>
+
+                <form id="imc-form" novalidate>
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="peso">Peso (kg)</label>
+                        </div>
+                        <input type="text" id="peso" value="72" inputmode="decimal" placeholder="Ex: 72">
+                        <div class="helper-text">Massa corporal em quilogramas</div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="altura" id="label-altura">Altura (m)</label>
+                            <div class="unit-toggle">
+                                <button type="button" class="unit-btn active" id="btn-m">m</button>
+                                <button type="button" class="unit-btn" id="btn-cm">cm</button>
+                            </div>
+                        </div>
+                        <input type="text" id="altura" value="1,78" inputmode="decimal" placeholder="Ex: 1,78">
+                        <div class="helper-text" id="helper-altura">Informe em metros (ex: 1.78) ou alterne para cm</div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="submit" class="btn-primary">Calcular</button>
+                        <button type="button" class="btn-secondary" id="btn-limpar">Limpar</button>
+                    </div>
+                </form>
+
+                <div>
+                    <div class="presets-title">ESPÉCIMES DE REFERÊNCIA</div>
+                    <div class="presets-list">
+                        <button type="button" class="preset-chip" data-peso="56" data-altura="1.80">Erudito de Arkham</button>
+                        <button type="button" class="preset-chip" data-peso="72" data-altura="1.78">Investigador</button>
+                        <button type="button" class="preset-chip" data-peso="104" data-altura="1.82">Guardião de R'lyeh</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cartão Direito: Diagnóstico -->
+            <section class="card">
+                <div class="card-header card-header-flex">
+                    <div>
+                        <h2 class="card-title">Diagnóstico Abissal</h2>
+                        <p class="card-desc">Classificação biométrica e grau de profundidade</p>
+                    </div>
+                    <span class="status-badge" id="status-badge">Peso normal</span>
+                </div>
+
+                <div class="metric-top">
+                    <div class="imc-display">
+                        <span class="imc-number" id="imc-valor">22.7</span>
+                        <span class="imc-unit">kg/m²</span>
+                    </div>
+                    <div class="depth-readout" id="profundidade-texto">Profundidade: 227 braças</div>
+                </div>
+
+                <h3 class="cosmic-rank" id="titulo-cosmico">Equilíbrio de Innsmouth</h3>
+                <p class="cosmic-desc" id="descricao-cosmica">
+                    Proporção harmônica com as marés. O organismo mantém estabilidade física diante dos abismos.
+                </p>
+
+                <div class="scale-section">
+                    <div class="scale-header">
+                        <span class="scale-label">ESCALA DE PROFUNDIDADE</span>
+                        <span class="scale-healthy">Faixa saudável: 18.5 – 24.9</span>
+                    </div>
+                    <div class="scale-bar-wrapper">
+                        <div class="seg-1"></div>
+                        <div class="seg-2"></div>
+                        <div class="seg-3"></div>
+                        <div class="seg-4"></div>
+                        <div class="scale-marker" id="scale-marker"></div>
+                    </div>
+                    <div class="scale-ticks">
+                        <span>15</span>
+                        <span>18.5</span>
+                        <span>25.0</span>
+                        <span>30.0</span>
+                        <span>40+</span>
+                    </div>
+                </div>
+
+                <div class="subcards-grid">
+                    <div class="subcard">
+                        <div class="subcard-title">FAIXA DE EQUILÍBRIO</div>
+                        <div class="subcard-value" id="faixa-peso">58.6 kg – 78.9 kg</div>
+                        <div class="subcard-note" id="faixa-nota">Dentro da faixa ideal para sua estatura</div>
+                    </div>
+                    <div class="subcard">
+                        <div class="subcard-title">HIDRATAÇÃO ABISSAL</div>
+                        <div class="subcard-value" id="hidratacao-valor">2.52 L / dia</div>
+                        <div class="subcard-note">Estimativa basal (35 ml por kg)</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div>Cálculo padrão OMS: peso (kg) ÷ altura² (m). Classificação inspirada nos mitos de H. P. Lovecraft.</div>
+        <div class="footer-right">PH'NGLUI • MISKATONIC LABS</div>
+    </footer>
+
+    <!-- Modal de Cuidado -->
+    <div id="modal-cuidado" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-box">
+            <h2 id="modal-titulo">Cuidado</h2>
+            <p>Cuidado: o Índice de Massa Cósmica é uma estimativa biométrica inicial e não substitui avaliação médica especializada.</p>
+            <button type="button" class="btn-primary" id="fechar-modal">Entendi</button>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('imc-form');
+        const pesoInput = document.getElementById('peso');
+        const alturaInput = document.getElementById('altura');
+        const btnM = document.getElementById('btn-m');
+        const btnCm = document.getElementById('btn-cm');
+        const labelAltura = document.getElementById('label-altura');
+        const helperAltura = document.getElementById('helper-altura');
+        const btnLimpar = document.getElementById('btn-limpar');
+
+        const statusBadge = document.getElementById('status-badge');
+        const imcValor = document.getElementById('imc-valor');
+        const profundidadeTexto = document.getElementById('profundidade-texto');
+        const tituloCosmico = document.getElementById('titulo-cosmico');
+        const descricaoCosmica = document.getElementById('descricao-cosmica');
+        const scaleMarker = document.getElementById('scale-marker');
+        const faixaPeso = document.getElementById('faixa-peso');
+        const faixaNota = document.getElementById('faixa-nota');
+        const hidratacaoValor = document.getElementById('hidratacao-valor');
+
+        const modal = document.getElementById('modal-cuidado');
+        const fecharModalBtn = document.getElementById('fechar-modal');
+
+        let unidadeAltura = 'm';
+
+        function parseNumero(valor) {
+            return parseFloat(String(valor).trim().replace(',', '.'));
+        }
+
+        function alternarUnidade(novaUnidade) {
+            if (unidadeAltura === novaUnidade) return;
+            const valAtual = parseNumero(alturaInput.value);
+
+            unidadeAltura = novaUnidade;
+            if (novaUnidade === 'cm') {
+                btnCm.classList.add('active');
+                btnM.classList.remove('active');
+                labelAltura.textContent = 'Altura (cm)';
+                alturaInput.placeholder = 'Ex: 178';
+                helperAltura.textContent = 'Informe em centímetros (ex: 178) ou alterne para m';
+                if (!isNaN(valAtual) && valAtual > 0 && valAtual < 10) {
+                    alturaInput.value = Math.round(valAtual * 100);
+                }
+            } else {
+                btnM.classList.add('active');
+                btnCm.classList.remove('active');
+                labelAltura.textContent = 'Altura (m)';
+                alturaInput.placeholder = 'Ex: 1,78';
+                helperAltura.textContent = 'Informe em metros (ex: 1.78) ou alterne para cm';
+                if (!isNaN(valAtual) && valAtual >= 10) {
+                    alturaInput.value = (valAtual / 100).toFixed(2).replace('.', ',');
+                }
+            }
+        }
+
+        btnM.addEventListener('click', () => alternarUnidade('m'));
+        btnCm.addEventListener('click', () => alternarUnidade('cm'));
+
+        function obterDiagnostico(imc) {
+            if (imc < 18.5) {
+                return {
+                    badge: 'Abaixo do peso',
+                    classeBadge: 'baixo',
+                    titulo: 'Sussurro das Marés Rasas',
+                    descricao: 'Massa corporal reduzida diante da pressão oceânica. Recomenda-se reforço nutricional junto aos arquivos de Arkham.'
+                };
+            } else if (imc < 25) {
+                return {
+                    badge: 'Peso normal',
+                    classeBadge: '',
+                    titulo: 'Equilíbrio de Innsmouth',
+                    descricao: 'Proporção harmônica com as marés. O organismo mantém estabilidade física diante dos abismos.'
+                };
+            } else if (imc < 30) {
+                return {
+                    badge: 'Sobrepeso',
+                    classeBadge: 'alerta',
+                    titulo: 'Densidade de Y’ha-nthlei',
+                    descricao: 'Acúmulo moderado de massa abissal. Pequenos ajustes metabólicos preservam a agilidade do investigador.'
+                };
+            } else {
+                return {
+                    badge: 'Obesidade',
+                    classeBadge: 'critico',
+                    titulo: 'Gravidade de R’lyeh',
+                    descricao: 'Pressão biométrica elevada nas fossas profundas. Acompanhamento clínico recomendado para restaurar o equilíbrio.'
+                };
+            }
+        }
+
+        function calcularPosicaoMarcador(imc) {
+            // Mapeia IMC [15..40+] proporcionalmente aos 4 segmentos da barra (14%, 26%, 20%, 40%)
+            if (imc <= 15) return 2;
+            if (imc < 18.5) {
+                return ((imc - 15) / (18.5 - 15)) * 14;
+            }
+            if (imc < 25) {
+                return 14 + ((imc - 18.5) / (25 - 18.5)) * 26;
+            }
+            if (imc < 30) {
+                return 40 + ((imc - 25) / (30 - 25)) * 20;
+            }
+            if (imc < 40) {
+                return 60 + ((imc - 30) / (40 - 30)) * 38;
+            }
+            return 98;
+        }
+
+        function atualizarDiagnostico(exibirModal = false) {
+            const peso = parseNumero(pesoInput.value);
+            let altura = parseNumero(alturaInput.value);
+
+            if (unidadeAltura === 'cm') {
+                altura = altura / 100;
+            }
+
+            if (isNaN(peso) || isNaN(altura) || peso <= 0 || altura <= 0.4 || altura > 3) {
+                alert('Informe valores válidos para peso e altura.');
+                return;
+            }
+
+            const imc = peso / (altura * altura);
+            const diag = obterDiagnostico(imc);
+            const bracas = Math.round(imc * 10);
+
+            imcValor.textContent = imc.toFixed(1);
+            profundidadeTexto.textContent = `Profundidade: ${bracas} braças`;
+
+            statusBadge.textContent = diag.badge;
+            statusBadge.className = 'status-badge' + (diag.classeBadge ? ' ' + diag.classeBadge : '');
+
+            tituloCosmico.textContent = diag.titulo;
+            descricaoCosmica.textContent = diag.descricao;
+
+            const posPercent = calcularPosicaoMarcador(imc);
+            scaleMarker.style.left = `${posPercent.toFixed(1)}%`;
+
+            const pesoMin = 18.5 * (altura * altura);
+            const pesoMax = 24.9 * (altura * altura);
+            faixaPeso.textContent = `${pesoMin.toFixed(1)} kg – ${pesoMax.toFixed(1)} kg`;
+
+            if (peso < pesoMin) {
+                faixaNota.textContent = `Abaixo da faixa ideal (${(pesoMin - peso).toFixed(1)} kg para equilíbrio)`;
+            } else if (peso > pesoMax) {
+                faixaNota.textContent = `Acima da faixa ideal (${(peso - pesoMax).toFixed(1)} kg excedentes)`;
+            } else {
+                faixaNota.textContent = 'Dentro da faixa ideal para sua estatura';
+            }
+
+            const litros = (peso * 0.035).toFixed(2);
+            hidratacaoValor.textContent = `${litros} L / dia`;
+
+            if (exibirModal) {
+                modal.classList.add('ativo');
+            }
+        }
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            atualizarDiagnostico(true);
+        });
+
+        btnLimpar.addEventListener('click', function () {
+            pesoInput.value = '';
+            alturaInput.value = '';
+            imcValor.textContent = '--';
+            profundidadeTexto.textContent = 'Profundidade: --- braças';
+            statusBadge.textContent = 'Aguardando';
+            statusBadge.className = 'status-badge baixo';
+            tituloCosmico.textContent = 'Instrumento em Repouso';
+            descricaoCosmica.textContent = 'Preencha a massa e a estatura do espécime para iniciar a calibração abissal.';
+            scaleMarker.style.left = '0%';
+            faixaPeso.textContent = '-- kg – -- kg';
+            faixaNota.textContent = 'Aguardando parâmetros';
+            hidratacaoValor.textContent = '-- L / dia';
+        });
+
+        document.querySelectorAll('.preset-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                const p = chip.dataset.peso;
+                const a = parseFloat(chip.dataset.altura);
+                pesoInput.value = p;
+                if (unidadeAltura === 'cm') {
+                    alturaInput.value = Math.round(a * 100);
+                } else {
+                    alturaInput.value = a.toFixed(2).replace('.', ',');
+                }
+                atualizarDiagnostico(false);
+            });
+        });
+
+        fecharModalBtn.addEventListener('click', () => modal.classList.remove('ativo'));
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.classList.remove('ativo');
+            }
+        });
+    </script>
+
+</body>
+</html>
